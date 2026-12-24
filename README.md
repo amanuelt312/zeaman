@@ -9,3 +9,5 @@ One-page website for Zaman, in English and Amharic. Plain HTML, CSS and JavaScri
 To see it on your computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
 
 To put it online, host this folder as it is. No settings are needed.
+
+When you change `style.css` or `app.js`, raise the `?v=` number in `index.html`, so visitors get the new file and not an old saved copy.
