@@ -1,6 +1,6 @@
 // Writes the home page and one page for each dress into public/. Run: node build.mjs, or for the live site: node build.mjs https://addismade.zeaman.dev
 // After a change to style.css or rail.js, raise V. Then run node src/og.mjs if a dress picture or name changed.
-const SITE=process.argv[2]||'',V=1;
+const SITE=process.argv[2]||'',V=2;
 import {writeFileSync} from 'node:fs';
 const TEL='+251912190859',TEL2='+251973474949',P='0912 190 859',P2='0973 474 949';
 const MAP='https://www.google.com/maps/search/?api=1&amp;query=Mati+Mall+Lebu+Addis+Ababa';
@@ -13,7 +13,7 @@ const order=n=>`sms:${TEL}?body=${encodeURIComponent('Hello Addis Made, I want t
 // LOGO is redrawn from their videos
 const LOGO='<svg viewBox="0 0 92 92" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M67 17c-6-8-5-13 3-13 9 0 16 8 16 14 0 7-4 10-9 8-7-2-13-6-20-5-7 1-10 5-9 11 2 13 12 30 25 34"/><path d="M50 55c4-6 13-13 18-12 2 2-7 10-18 12z"/></g><path fill="currentColor" d="M51 54 2 87l50-30z"/></svg>';
 writeFileSync('public/favicon.svg',LOGO.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" color="#8e0b10" '));
-const band=(d,i,eager)=>`<a class="d" data-n="${i}" href="${page(d)}" aria-label="${d[1]} dress" style="--b:${d[2]};--x:${d[3]};--i:${i}"><picture><source media="(max-width:600px)" srcset="img/small-${d[0]}.webp"><img src="img/cut-${d[0]}.webp" alt=""${eager?'':' loading="lazy"'}></picture><span class="txt"><span class="nm">${d[1]}</span><span class="go">See this dress</span></span></a>`;
+const band=(d,i,eager)=>`<a class="d" data-n="${i}" href="${page(d)}" aria-label="${d[1]} dress" style="--b:${d[2]};--x:${d[3]};--i:${i}"><picture><source media="(max-width:600px)" srcset="img/small-${d[0]}.webp${SITE&&"?v="+V}"><img src="img/cut-${d[0]}.webp${SITE&&"?v="+V}" alt=""${eager?'':' loading="lazy"'}></picture><span class="txt"><span class="nm">${d[1]}</span><span class="go">See this dress</span></span></a>`;
 const rail=(list,per,id='')=>{let h='';for(let i=0;i<list.length;i+=per)h+=`<div class="row"><div class="bar"></div><div class="set">${list.slice(i,i+per).map((d,j)=>band(d,i+j,id)).join('')}</div></div>`;return `<div class="stage"><div class="bar"></div><div class="rail"${id&&` id="${id}"`}>${h}</div></div>`};
 const shell=(file,title,desc,body,cls='',c='#8e0b10')=>`<!DOCTYPE html>
 <html lang="en" style="--c:${c}"><head><meta charset="utf-8"><title>${title}</title>
