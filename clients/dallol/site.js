@@ -20,12 +20,12 @@ if($('stage')){
   let cur=only?CARS.findIndex(c=>c.id===only):0,paint=0,el=st.querySelector('.car');
   const now=()=>{const c=CARS[cur],k=c.colors&&c.colors[paint];return{c,img:k?k[0]:c.img,face:k?k[2]:c.face,color:k?k[1]:''}};
   const text=()=>{const {c,color}=now();
-    if(!only){$('name').textContent=c.name;$('num').textContent=c.price?birr(c.price):c.name.split(' ').pop();$('num').classList.toggle('w',!c.price);$('see').href=c.id+'.html'}
+    if(!only){$('name').textContent=c.name;$('num').textContent=c.price?birr(c.price):c.name.split(' ').pop();$('num').classList.toggle('w',!c.price);$('see').href=$('name').href=c.id+'.html'}
     $('per').textContent=c.price?birr(c.price)+' birr a day':'Ask us the price';
     $('days').textContent=dayWord(days);$('from').value=from;$('from').min=iso(new Date());
     $('tot').textContent=c.price?birr(c.price*days)+' birr':'Ask us';
     $('ask').href=wa(`Hello Dallol, I want to rent the ${c.name}${color?' ('+color.toLowerCase()+')':''} for ${dayWord(days)}, ${when()}.${c.price?` The website shows ${birr(c.price*days)} birr.`:''} Is it free?`)};
-  const paints=()=>{const c=CARS[cur],p=$('paint');p.hidden=!c.colors;p.innerHTML=(c.colors||[]).map((k,i)=>`<button type="button" style="--c:${k[1]==='White'?'#fff':'#111'}" aria-pressed="${i===paint}">${k[1]}</button>`).join('')};
+  const paints=()=>{const c=CARS[cur],p=$('paint');p.hidden=!c.colors;p.innerHTML=(c.colors||[]).map((k,i)=>`<button type="button" style="--c:${k[1]==='White'?'#fff':'#111'}" aria-label="${k[1]}" title="${k[1]}" aria-pressed="${i===paint}"></button>`).join('')};
   const drive=()=>{const {c,img,face}=now();
     if(el){const o=el;o.classList.remove('in');o.classList.add('out');setTimeout(()=>o.remove(),calm?0:620)}
     el=document.createElement('div');el.className='car in';el.style.setProperty('--dir',face);const im=new Image();im.src=`img/${img}.webp`;im.alt=c.name;el.append(im);st.append(el);
@@ -46,11 +46,13 @@ if($('stage')){
 
 // All cars: show one kind at a time.
 if($('filter')){const bs=$$('button',$('filter')),as=$$('#list a');
-  $('filter').onclick=e=>{const b=e.target.closest('button');if(!b)return;press(bs,x=>x===b);const k=b.textContent;as.forEach(a=>{a.hidden=!(k==='All cars'||a.dataset.kind===k||(k==='Electric'&&a.dataset.electric))})}}
+  $('filter').onclick=e=>{const b=e.target.closest('button');if(!b)return;press(bs,x=>x===b);$('list').classList.add('open');const k=b.textContent;as.forEach(a=>{a.hidden=!(k==='All cars'||a.dataset.kind===k||(k==='Electric'&&a.dataset.electric))})}}
+
+if($('all'))$('all').onclick=()=>$('list').classList.add('open');
 
 // Wedding line: the first car with flowers, and the cars behind it.
 if($('line')){
-  const ol=$('line'),price=o=>CARS.find(c=>c.id===o.car).price;let a=0,b=3,n=4,shown=0;
+  const ol=$('line'),price=o=>CARS.find(c=>c.id===o.car).price;let a=0,b=1,n=4,shown=0;
   const li=(o,first,fresh)=>`<li${fresh?' class="new"':''} style="--s:${o.s}"><img src="img/${o.img}.webp" alt="${o.label}">${first?`<img class="fl" src="img/bouquet.webp" alt="Flowers" style="--x:${o.f[0]};--y:${o.f[1]}">`:''}</li>`;
   const size=()=>{const w=ol.parentElement.clientWidth,all=LINE[a].s+n*LINE[b].s;ol.style.setProperty('--w',Math.max(innerWidth<700?175:120,Math.min(innerWidth<700?230:440,(w*.92-n*18)/all))+'px')};
   const draw=(all)=>{const items=[LINE[a],...Array(n).fill(LINE[b])];ol.innerHTML=items.map((o,i)=>li(o,i===0,all||i>shown)).join('');shown=n;size();
