@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { phone, price, pack, stages, events, days, offices } from './words.mjs';
 
-const V = '2'; // raise after a change to site.css or site.js
+const V = '3'; // raise after a change to site.css or site.js
 const esc = s => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const t = ([en, am]) => `<span data-am="${esc(am)}">${esc(en)}</span>`;
 const tel = n => 'tel:+251' + n.replace(/ /g, '').slice(1);
@@ -50,6 +50,8 @@ const viewer = `
   </div>
 </dialog>`;
 
+// Phones get the 720 px copy of a photo; big pictures use a lot of phone memory
+const light = html => html.replace(/src="img\/([\w-]+)\.webp"/g, (all, n) => !n.endsWith("-big") && fs.existsSync(`public/img/${n}-s.webp`) ? `srcset="img/${n}-s.webp 720w, img/${n}.webp 1440w" sizes="(max-width: 960px) 240px, 50vw" ${all}` : all);
 const page = (file, title, desc, cls, body) => fs.writeFileSync('public/' + file, `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -73,7 +75,7 @@ ${process.env.LIVE ? `<meta property="og:type" content="website"><meta property=
   <a class="btn mini" href="#ask">${t(['Ask for your date', 'ቀንዎን ይጠይቁ'])}</a>
   <details class="menu"><summary>${t(['Menu', 'ማውጫ'])}</summary><nav aria-label="Menu">${links(file)}</nav></details>
 </header>
-<main>${body}</main>
+<main>${light(body)}</main>
 <footer><div class="wrap">
   <img src="img/logo.webp" alt="Gold Addis Decor and event organizer" width="1200" height="667">
   <div>${phone.map(p => `<a href="${tel(p)}">${p}</a>`).join('<br>')}<br><a class="small" href="https://www.tiktok.com/@gold_addis_decor" target="_blank" rel="noopener">TikTok @gold_addis_decor</a></div>
@@ -95,7 +97,7 @@ page('index.html', 'Gold Addis Decor: weddings in Addis Ababa', 'Hall, decor, fo
       <div class="slot"><img src="img/aisle.webp" alt="A red carpet leads through a white wedding hall to a flower stage" width="1080" height="1920"><i class="drape"></i><i class="drape"></i></div>
       <div class="say"><p>${t([`Hall, decor, food and cake together. One price: ${price} birr.`, `አዳራሽ፣ ዲኮር፣ ምግብ እና ኬክ በአንድ ላይ። በ${price} ብር።`])}</p><a class="btn" href="#ask">${t(['Ask for your date', 'ቀንዎን ይጠይቁ'])}</a></div>
     </div>
-    <div class="view" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/aisle-big-s.webp"><img class="far" src="img/aisle-big.webp" alt="" width="2160" height="3840"></picture><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/tables-big-s.webp"><img class="mid" src="img/tables-big.webp" alt="" width="2160" height="3840"></picture><picture><source media="(max-aspect-ratio: 1/1)" srcset="img/stage-close.webp"><img class="near" src="img/stage-wide.webp" alt="" width="2160" height="3840"></picture></div>
+    <div class="view" aria-hidden="true"><picture><source media="(max-aspect-ratio: 1/1), (max-width: 960px)" srcset="img/aisle-phone.webp"><img class="far" src="img/aisle-big.webp" alt="" width="2160" height="3840"></picture><picture><source media="(max-aspect-ratio: 1/1), (max-width: 960px)" srcset="img/tables-phone.webp"><img class="mid" src="img/tables-big.webp" alt="" width="2160" height="3840"></picture><picture><source media="(max-aspect-ratio: 1/1), (max-width: 960px)" srcset="img/stage-phone.webp"><img class="near" src="img/stage-wide.webp" alt="" width="2160" height="3840"></picture></div>
     <p class="line-say" data-from=".34" data-to=".6" aria-hidden="true">${t(['Your guests are here', 'እንግዶችዎ እዚህ ናቸው'])}</p>
     <p class="line-say" data-from=".74" data-to="1.2" aria-hidden="true">${t(['Your stage is ready', 'መድረክዎ ዝግጁ ነው'])}</p>
   </div>
