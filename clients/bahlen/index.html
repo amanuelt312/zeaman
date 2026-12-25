@@ -1,0 +1,26 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Bahlen Ethiopia website</title>
+<meta name="claude:search" content="A 3D website for Bahlen Ethiopia, makers of handmade wanza wood and kacha fibre lamps. Pull a cord to switch the lamp on, scroll through the story, browse the lamps, and open a page for each lamp that turns in 3D and stands beside a door for size. A bar at the bottom switches between green, blue and red.">
+<link rel="icon" href="img/logo.png"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&display=swap">
+<style>
+/* Preview frame only: the real website is home.html and lamp.html. This bar goes away once a colour is chosen. */
+:root{--font-body:Figtree,system-ui,sans-serif;--bar:#f4f4f1;--ink:#20211c;--on-ink:#fbfbf7;--soft:#deded7}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow-x:clip}
+body{display:grid;grid-template-rows:minmax(0,1fr) auto;height:100dvh;background:var(--ink);color:var(--ink);font:400 16px/1.2 var(--font-body)}
+#view{min-height:0}iframe{width:100%;height:100%;border:0;display:block}
+.bar{background:var(--bar);display:flex;gap:4px;align-items:center;padding:6px 72px 6px 12px}
+button{white-space:nowrap;min-height:44px;padding:0 14px;border:0;border-radius:6px;background:none;color:inherit;font:600 16px/1.1 var(--font-body);cursor:pointer}
+button:hover{background:var(--soft)}button[aria-pressed=true]{background:var(--ink);color:var(--on-ink)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+</style></head><body>
+<div id="view"></div>
+<div class="bar" id="bar" role="group" aria-label="Colour"><button data-k="a">A Green</button><button data-k="b">B Blue</button><button data-k="c">C Red</button></div>
+<script>
+let k=(location.hash.match(/^#([abc])$/)||'aa')[1],page='home.html',lamp='';
+const show=()=>{const f=document.createElement('iframe');f.src=page+'#'+k+(lamp&&'-'+lamp);f.title='Bahlen website';view.replaceChildren(f);
+  bar.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
+bar.onclick=e=>{const b=e.target.closest('button');if(!b)return;k=b.dataset.k;history.replaceState(null,'','#'+k);show()};
+// the page inside says where it is, so changing colour keeps the same lamp open
+addEventListener('message',e=>{if(e.source===view.firstChild?.contentWindow&&/^(home|lamp)\.html$/.test(e.data?.page)&&/^[a-z0-9]*$/.test(e.data.lamp)){page=e.data.page;lamp=page==='lamp.html'||e.data.go?e.data.lamp:'';if(e.data.go)show()}});
+show();
+</script></body></html>

@@ -1,0 +1,39 @@
+/* Hallmark · custom · idea: "you pull the cord, and the room appears by the light of their lamp" · nav: two words and a cord · footer: the lamp again, and how to order · imagery: the client's own Telegram photos · posture: drenched, the wall is the colour · the painted wall is the room the lamp lights */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V5 · weakest: E, light banding on the wall; dithered in the shader */
+:root{--font-display:Gloock,"Noto Serif Ethiopic",serif;--font-body:Karla,"Noto Serif Ethiopic",sans-serif;--ground:#1c2110;--ink:#f3ead2;--btn:#f0a63a;--btn-ink:#241503;--shelf:#2c3417;--cord:#d9c49a;--bead:#a4532c}
+:root[data-v=b]{--ground:#0f1a24;--shelf:#182a38;--btn:#f0b25a}
+:root[data-v=c]{--ground:#2a0b10;--shelf:#430f18;--btn:#f3b184}
+.beat{min-height:100svh;display:flex;align-items:flex-end;padding:var(--s6) 0 clamp(40px,8vh,88px);pointer-events:none}
+.beat a,.beat button{pointer-events:auto}
+.beat .in{display:grid;gap:var(--s3);max-width:600px;justify-items:start}
+h1{font-size:clamp(40px,5.2vw,78px)}h2{font-size:clamp(36px,4.6vw,68px)}
+.right .in{margin-left:auto}.mid{align-items:center}
+[data-v=c] .home .beat:not(.right) .in{margin-left:auto}[data-v=c] .home .right .in{margin-left:0}
+[data-v=b] .home #top .in{max-width:none;width:100%;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:end;gap:var(--s5)}[data-v=b] .home #top h1{max-width:9ch}[data-v=b] .home #top .say{justify-self:end}
+.say{display:grid;gap:var(--s3);justify-items:start}
+#cord{position:absolute;z-index:6;top:0;right:clamp(18px,7vw,120px);width:64px;height:calc(38vh + 60px);background:none;border:0;padding:0;cursor:grab;color:var(--ink);font:400 16px/1 var(--font-body);touch-action:none;transform:translateY(calc(var(--pull,0px) - 60px))}
+#cord:active{cursor:grabbing}#cord i{position:absolute;left:31px;top:0;bottom:78px;width:2px;background:var(--cord)}
+#cord b{position:absolute;left:20px;bottom:38px;width:24px;height:42px;border-radius:12px 12px 14px 14px;background:var(--bead)}
+#cord span{position:absolute;left:50%;bottom:0;transform:translateX(-50%);white-space:nowrap}
+.shelf{background:var(--shelf);padding:var(--s7) 0 var(--s6)}
+.shelf .head{display:flex;justify-content:space-between;align-items:end;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s5)}
+.row{--w:min(74vw,340px);display:flex;gap:var(--s3);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding:var(--s2) calc(50% - var(--w)/2) var(--s4);scrollbar-color:var(--cord) transparent}
+.row li{flex:0 0 var(--w);scroll-snap-align:center;min-width:0}
+.row a{display:block;text-decoration:none}
+.row img{aspect-ratio:9/15;object-fit:cover;filter:brightness(.42) saturate(.7);transition:filter .5s ease-out}
+.row li.lit img{filter:none}
+@media (hover:hover){.row li:hover img{filter:none}.row a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}}
+.row h3{font-size:26px;margin:var(--s3) 0 var(--s1)}
+[aria-disabled=true]{opacity:.35;cursor:default}
+.arrows{display:flex;gap:var(--s2)}.arrows .btn{width:52px;padding:0}
+.tel{font-family:var(--font-display);font-size:clamp(44px,6.4vw,96px);line-height:1;text-decoration:none}
+@media (max-width:760px){[data-v=b] .home #top .in{grid-template-columns:minmax(0,1fr);gap:var(--s3)}[data-v=b] .home #top h1{max-width:none}h1{font-size:36px}[data-v=b] .home #top .say{justify-self:start}#cord{height:calc(16vh + 60px);right:14px}[data-v=b] .home #cord{right:auto;left:0}[data-v=b] .home nav{justify-content:flex-end}.beat{padding-bottom:40px}.mid{align-items:flex-end}}
+/* lamp pages */
+main{pointer-events:none}.shelf,main a,main button{pointer-events:auto}
+#gl.turn{cursor:grab}#gl.turn:active{cursor:grabbing}
+.lamp h1{font-size:clamp(64px,10vw,150px)}
+.price{font:400 clamp(26px,2.6vw,36px)/1.1 var(--font-display)}
+.lamp nav{justify-content:flex-start}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:var(--s2) var(--s4)}.facts dd{margin:0}.facts dt{opacity:.8}
+@media (max-width:760px){.lamp h1{font-size:60px}.lamp #top .in{gap:var(--s2)}.lamp #top .btn{margin-top:var(--s2)}}
+@media (max-width:760px){.shelf .head{flex-wrap:nowrap}.shelf .arrows{flex:none}}

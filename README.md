@@ -1,13 +1,38 @@
-# Zaman homepage
+# Zeaman websites
 
-One-page website for Zaman, in English and Amharic. Plain HTML, CSS and JavaScript, with no build step.
+Every website we made, each in its own folder.
 
-- `index.html`: the page. Amharic text is in the `data-am` attributes.
-- `style.css`: colours are at the top, in `:root`.
-- `app.js`: the card animation, the language button and the Telegram message.
+| Website | Folder | Address | Railway project |
+|---|---|---|---|
+| Our own homepage | `homepage` | https://zeaman.dev | zaman |
+| Bahlen Ethiopia | `clients/bahlen` | https://bahlen.zeaman.dev | bahlen |
+| Kebir Noble Menswear | `clients/kebir` | https://kebir.zeaman.dev | kebir |
+| Akotet Shoes | `clients/akotet-shoes` | https://akotet.zeaman.dev | akotet |
+| Posh Wood Work | `posh-wood-work` | https://posh.zeaman.dev | posh-wood-work |
+| Gold Addis Decor | `clients/gold-addis-decor` | https://goldaddis.zeaman.dev | gold-addis-decor |
+| Dallol Car Rental | `clients/dallol` | https://dallol.zeaman.dev | dallol |
+| Sew'neer Leather | `clients/sewneer` | https://sewneer.zeaman.dev | sewneer |
+| Addis Made | `clients/addis-made` | https://addismade.zeaman.dev | addis-made |
+| Fancy Sofa | `clients/fancy-sofa` | https://fancysofa.zeaman.dev | fancy-sofa |
 
-To see it on your computer, run `python3 -m http.server` in this folder and open http://localhost:8000.
+All of them are plain HTML, CSS and JavaScript. To see one on your computer, run `python3 -m http.server` in its folder and open http://localhost:8000. For Bahlen, open http://localhost:8000/home.html. For Addis Made and Gold Addis Decor, run it in the `public` folder.
 
-To put it online, host this folder as it is. No settings are needed.
+## Before you move or rename anything
 
-When you change `style.css` or `app.js`, raise the `?v=` number in `index.html`, so visitors get the new file and not an old saved copy.
+- Railway uses these folder names, so moving or renaming a folder can take its site down.
+- `Staticfile` tells Railway to show only the `homepage` folder on zeaman.dev. Keep it, or the client folders will open there too.
+- Kebir, Akotet, Posh, Gold Addis, Dallol, Sew'neer, Addis Made and Fancy Sofa were put online from their own `claude/project-thread-...` branches. Do not delete those branches while Railway uses them.
+- Bahlen was uploaded to Railway straight from a computer, so a change to `clients/bahlen` does not go online by itself.
+
+## Changing a website
+
+- **Homepage:** the page is `homepage/index.html`, with Amharic in the `data-am` attributes. Colours are at the top of `homepage/style.css`.
+- **Kebir, Posh, Bahlen:** edit the files in the folder. The product lists are in `site.js`, `words.js` and `products.js`.
+- **Addis Made, Gold Addis Decor:** edit `build.mjs` (and `words.mjs`) in the folder, then run it with `node`.
+- **Fancy Sofa:** edit `shop.js`, then run `node make.mjs`.
+- **Akotet, Dallol, Sew'neer:** the pages are written by scripts in `build-files/<name>`, where the products and prices are.
+  - Akotet: copy `clients/akotet-shoes` to `build-files/akotet-shoes/public`, run `npm install sharp`, then `node build.mjs https://akotet.zeaman.dev`.
+  - Dallol: in `build-files/dallol`, make `src` (everything in `clients/dallol` except the `.html` files and `og`) and copy `og` beside it, then run `node build.mjs https://dallol.zeaman.dev`. The site is written to `public`.
+  - Sew'neer: in `build-files/sewneer`, run `node build.mjs ../../clients/sewneer https://sewneer.zeaman.dev`.
+
+After changing a CSS or JavaScript file, raise the `?v=` number where the page links to it, so visitors get the new file.

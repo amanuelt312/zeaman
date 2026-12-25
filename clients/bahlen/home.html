@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="img/logo.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bahlen: handmade lamps</title>
+<meta name="description" content="Handmade wanza and kacha lamps from Ethiopia. Pull the cord and see the light.">
+<meta property="og:title" content="Bahlen: handmade lamps"><meta property="og:description" content="Handmade wanza and kacha lamps from Ethiopia."><meta property="og:image" content="https://bahlen.zeaman.dev/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;600&family=Noto+Serif+Ethiopic:wght@400;600&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="site.css"></head><body class="home">
+<canvas id="gl" role="img" aria-label="A Bahlen branch lamp in a dark room, its thread shade throwing striped light on the wall"></canvas>
+<nav aria-label="Main"><a href="#lamps">Lamps</a><a href="#order">Order</a></nav>
+<button id="cord" aria-pressed="true" aria-label="Pull the cord to switch the lamp on or off"><i></i><b></b><span>Pull me</span></button>
+<main>
+<section class="beat" id="top"><div class="wrap"><div class="in" id="hero"><h1>Lamps made from real branches</h1><div class="say"><p>Handmade in Ethiopia from wanza wood and kacha fibre.</p><a class="btn" href="#lamps">See the lamps</a></div></div></div></section>
+<section class="beat right mid"><div class="wrap"><div class="in"><h2>The stripes on your wall are the threads</h2><p>Each shade is wound with kacha fibre. Light slips between the threads and draws them across the room.</p></div></div></section>
+<section class="beat mid"><div class="wrap"><div class="in"><h2>Wanza grows one bend at a time</h2><p>We keep the bend. The knots, forks and broken tips stay where the tree put them.</p></div></div></section>
+<section class="beat right mid"><div class="wrap"><div class="in"><h2>Stands up to 2.3 metres tall</h2><p>Move it from the living room to the bedroom, the office, the café or the hotel lobby.</p></div></div></section>
+<section class="shelf" id="lamps"><div class="wrap head"><h2>In rooms, switched on</h2><div class="arrows"><button class="btn quiet" data-row="row" data-d="-1" aria-label="Previous lamp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12.5 3 5.5 10l7 7"/></svg></button><button class="btn quiet" data-row="row" data-d="1" aria-label="Next lamp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7.5 3l7 7-7 7"/></svg></button></div></div><ul class="row" id="row" tabindex="0" aria-label="Lamps and prices"></ul></section>
+<section class="beat mid" id="order"><div class="wrap"><div class="in"><h2>Call, and we make yours</h2><a class="tel" href="tel:+251980098482">0980 098 482</a><p>Free delivery. Most lamps reach you within one week, the largest within two.</p><a class="btn" href="https://t.me/bahlencreative">Message us on Telegram</a></div></div></section>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<script type="module">
+import {THREE,Lamp,Room,stage,calm,clamp,lerp,step,logoTex} from './lamps.js';
+import {v,id,wall,card,rail,pullCord} from './site.js';
+import {products} from './products.js';
+row.innerHTML=products.map(card).join('');
+const at=products.findIndex(p=>p.id===id);rail(row,at<0?(innerWidth>760?1:0):at);
+if(id)lamps.scrollIntoView({behavior:'instant'});   // back from a lamp page: stop at that lamp
+// variants change the lamp, the wall and where everything stands
+const C={a:{k:'petal',paint:0xf1e6c6,logo:[-1.12,1.55,1.95,1.19],x:-.82,sh:1},b:{k:'black',paint:0xe9eef0,logo:[0,1.78,2.7,1.65],x:.05,sh:1},c:{k:'crane',paint:0xf3d9bd,logo:[1.3,1.6,1.9,1.16],x:.95,sh:-1}}[v];
+const lamp=new Lamp(C.k),room=new Room({wall,logo:logoTex()}),U=room.u;U.paint.value.set(C.paint);U.paintAmt.value=1;U.power.value=v==='b'?1.5:2.1;
+let on=calm?1:0,off=false;setTimeout(()=>on=off?0:1,700);
+const st=stage(gl,(s,dt)=>{
+  const vh=innerHeight,y=scrollY/vh,end=order.getBoundingClientRect().top/vh,covered=lamps.getBoundingClientRect();s.hide=covered.top<=0&&covered.bottom>=vh;if(s.hide)return;
+  lamp.update(dt,on,.12);room.track([lamp]);
+  const L=lamp.shades[v==='b'?2:0].pos,n=s.narrow,big=n?7.3:5.25,wide=[n?0:C.x,n?.45:1.2,big];
+  const k=lamp.limbs[0].geometry.userData.curve.getPoint(v==='c'?.42:.5),side=n?0:C.sh;
+  const shots=[wide,[L.x+side*.42,L.y-(n?.28:.02),n?2.5:1.95],[k.x-side*.42,k.y-(n?.3:0),n?2.7:1.9],[side*.75+.1,n?.45:1.12,n?7.3:4.9]];
+  let q=end<1.4?null:clamp(y,0,3);let a;
+  if(q===null){a=wide}else{const i=Math.min(2,Math.floor(q)),f=step(q-i,.12,.88);a=shots[i].map((c,j)=>lerp(c,shots[i+1][j],f))}
+  U.paintAmt.value=q===null?0:1-step(q,.1,.55);   // the painted mark leaves before text crosses it
+  s.c??=a.slice();s.c=s.c.map((c,j)=>lerp(c,a[j],calm?1:1-Math.exp(-dt*7)));
+  const[x,yy,d]=s.c;s.cam.position.set(x+s.px*.16*d/5,yy-s.py*.07*d/5,d);s.cam.lookAt(x+s.px*.02,yy,0);
+  const o=lamp.shades[0].on;U.amb.value.setRGB(.075+.03*o,.085+.03*o,.13-.02*o);fill.intensity=.35+.75*o;
+  if(s.narrow)U.logoR.value.set(0,1.68,1.5,.92);else U.logoR.value.set(...C.logo);
+});
+let fill;if(st){st.scene.add(lamp.group,room.mesh,new THREE.HemisphereLight(0xc9d6ff,0x40301f,.5));fill=new THREE.DirectionalLight(0xffd9ae,.8);fill.position.set(-1.5,2,4);st.scene.add(fill)}
+pullCord(cord,()=>{off=!off;on=off?0:1;cord.setAttribute('aria-pressed',!off);lamp.push(.9,.25)});
+let lx=0;addEventListener('scroll',()=>{const d=scrollY-lx;lx=scrollY;lamp.push(clamp(d*.0016,-.12,.12))},{passive:true});
+</script></body></html>

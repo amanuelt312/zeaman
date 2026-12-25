@@ -1,0 +1,13 @@
+{
+	admin off
+	auto_https off
+}
+:{$PORT:8080} {
+	root * /srv
+	encode gzip
+	rewrite / /home.html
+	header Cache-Control "no-cache"
+	header /img/* Cache-Control "public, max-age=86400"
+	header X-Content-Type-Options nosniff
+	file_server
+}
