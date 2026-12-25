@@ -28,11 +28,12 @@ All of them are plain HTML, CSS and JavaScript. To see one on your computer, run
 
 - **Homepage:** the page is `homepage/index.html`, with Amharic in the `data-am` attributes. Colours are at the top of `homepage/style.css`.
 - **Kebir, Posh, Bahlen:** edit the files in the folder. The product lists are in `site.js`, `words.js` and `products.js`.
-- **Addis Made, Gold Addis Decor:** edit `build.mjs` (and `words.mjs`) in the folder, then run it with `node`.
+- **Addis Made:** edit `build.mjs`, then run `node build.mjs https://addismade.zeaman.dev`.
+- **Gold Addis Decor:** edit `words.mjs`, then run `LIVE=1 node build.mjs`.
 - **Fancy Sofa:** edit `shop.js`, then run `node make.mjs`.
 - **Akotet, Dallol, Sew'neer:** the pages are written by scripts in `build-files/<name>`, where the products and prices are.
   - Akotet: copy `clients/akotet-shoes` to `build-files/akotet-shoes/public`, run `npm install sharp`, then `node build.mjs https://akotet.zeaman.dev`.
   - Dallol: in `build-files/dallol`, make `src` (everything in `clients/dallol` except the `.html` files and `og`) and copy `og` beside it, then run `node build.mjs https://dallol.zeaman.dev`. The site is written to `public`.
   - Sew'neer: in `build-files/sewneer`, run `node build.mjs ../../clients/sewneer https://sewneer.zeaman.dev`.
 
-After changing a CSS or JavaScript file, raise the `?v=` number where the page links to it, so visitors get the new file.
+After changing a CSS or JavaScript file, raise the `?v=` number where the page links to it (or `V` in the build script), so visitors get the new file.
