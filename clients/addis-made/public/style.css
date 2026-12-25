@@ -1,0 +1,64 @@
+:root{color-scheme:light;--bg:#fff;--ink:#17110f;--wood:#d9a05f;--c:#8e0b10;--ease:cubic-bezier(.6,0,.15,1);--head:"Sofia Sans Extra Condensed","Sofia Sans",sans-serif}
+*{box-sizing:border-box;min-width:0;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 "Sofia Sans","Noto Sans Ethiopic",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}a{color:inherit}
+h1,h2,.nm{font-family:var(--head);font-weight:800;line-height:.9;letter-spacing:-.01em;text-wrap:balance}h2{font-size:clamp(50px,8vw,120px)}
+.w{width:min(1360px,100% - 40px);margin-inline:auto}:focus-visible{outline:3px solid currentColor;outline-offset:-5px}
+.go{display:inline-flex;min-height:52px;align-items:center;padding:0 22px;background:#fff;color:#17110f;font-weight:700;text-decoration:none;white-space:nowrap}
+.go.line{background:none;color:inherit;box-shadow:inset 0 0 0 2px}
+header{display:flex;align-items:center;gap:24px;padding:10px 20px;min-height:68px}
+header .t{font:800 clamp(28px,3vw,44px)/.9 var(--head);margin-inline:auto}header>a:last-child{font-weight:700}
+.logo{display:flex;align-items:center;gap:6px;text-decoration:none;letter-spacing:.08em}.logo svg{width:42px;height:42px}
+.bar{height:16px;background:var(--wood);position:relative;z-index:3;box-shadow:0 5px 12px #0004}
+
+/* The rail. Every dress is one band; the open one gets .on */
+.rail{display:flex;height:calc(100svh - 84px);min-height:560px;overflow:hidden}
+.row{display:contents}.row .bar{display:none}.set{display:contents}
+.d{position:relative;flex:1 1 0;overflow:hidden;background:var(--b);color:#fff;text-decoration:none;transition:flex-grow .75s var(--ease);animation:hang .7s calc(var(--i)*35ms) cubic-bezier(.2,.9,.3,1) backwards;-webkit-tap-highlight-color:transparent}
+@keyframes hang{from{transform:translateY(-101%)}}
+.d::before{content:"";position:absolute;z-index:1;left:50%;top:0;width:3px;height:30px;margin-left:-1px;background:#fffa}
+.d img{position:absolute;bottom:0;left:50%;height:92%;width:auto;max-width:none;transform:translateX(calc(var(--x)*-1%));transition:transform .75s var(--ease),left .75s var(--ease);filter:drop-shadow(0 10px 22px #0005)}
+.d.on{flex-grow:7}.d.on img{left:calc(100% - 200px);transform:translateX(-50%)}
+.txt{position:absolute;left:24px;bottom:24px;z-index:3;opacity:0;visibility:hidden;transition:opacity .15s,visibility 0s .15s;width:min(230px,42%)}
+.on .txt{opacity:1;visibility:visible;transition:opacity .35s .35s}
+.nm{font-size:clamp(46px,5.2vw,84px);display:block;margin-bottom:14px}
+
+.white{padding-top:clamp(70px,9vw,140px)}.white .w{display:flex;justify-content:space-between;align-items:end;gap:20px 50px;flex-wrap:wrap;margin-bottom:44px}.white p{font-size:21px;max-width:24em}
+.white .rail{height:min(820px,88svh)}.white .d.on{flex-grow:3.4}
+.kinds{padding-block:clamp(70px,9vw,140px)}.kinds .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.6vw,24px);margin-top:44px}
+.kinds figure{background:var(--b);color:#fff;position:relative;height:clamp(460px,48vw,700px);overflow:hidden;padding:24px}.kinds img{position:absolute;bottom:-6%;left:56%;height:88%;width:auto;max-width:none;transform:translateX(-50%)}
+.kinds figcaption{position:relative;z-index:1}.kinds .nm{font-size:clamp(38px,4vw,62px);margin:0}
+.how{background:var(--c);color:#fff;transition:background .6s;padding-block:clamp(70px,9vw,130px)}
+.how ol{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:44px 0 40px;font-size:21px;line-height:1.35}.how li b{display:block;font:800 clamp(34px,3.6vw,54px)/1 var(--head);margin-bottom:8px}.how .go{margin:0 10px 10px 0}
+.shop{display:grid;grid-template-columns:1.2fr 1fr}.shop img{width:100%;height:100%;object-fit:cover;min-height:380px}.shop div{padding:clamp(32px,6vw,90px);align-self:center}.shop p{font-size:21px;margin:18px 0 24px}.shop .go{background:var(--ink);color:var(--bg)}
+footer{padding:26px 20px;font-size:15px;text-align:center}
+
+/* A dress page: the open band, with the next dresses still hanging beside it */
+.one{display:flex;height:calc(100svh - 84px);min-height:600px}
+.one .d{flex:0 0 84px;transition:flex-basis .5s var(--ease)}.one .d:hover{flex-basis:130px}
+.me{flex:1;position:relative;overflow:hidden;background:var(--b);color:#fff}
+.me img{position:absolute;bottom:0;left:68%;height:96%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 14px 30px #0006)}
+.me div{position:absolute;left:clamp(24px,4vw,64px);bottom:clamp(28px,5vw,64px);z-index:2;width:min(500px,44%)}
+.me h1{font-size:clamp(68px,10.5vw,170px);line-height:.82}.me p{font-size:21px;line-height:1.4;margin:20px 0 26px}.me .go{margin:0 8px 10px 0}
+.pics{display:grid;grid-template-columns:.8fr 1fr;gap:clamp(10px,1.6vw,24px);padding-block:clamp(50px,6vw,90px);max-width:1040px}.pics img{width:100%;height:100%;object-fit:cover}.pics img:first-child{aspect-ratio:9/16}
+.more h2{margin-bottom:36px}.more .rail{height:min(640px,80svh);min-height:460px}
+
+@media(max-width:1000px) and (min-height:501px),(max-width:600px){
+header{gap:10px;padding:8px 16px;flex-wrap:wrap}header>a:last-child{margin-left:auto}header .t{order:3;width:100%;font-size:44px;padding-bottom:6px}.in header .t{display:none}
+/* Three short rails instead of one long one, so every dress is on the screen */
+.rail{flex-direction:column;height:calc(100svh - 122px);min-height:400px}
+.row{display:flex;flex-direction:column;flex:1 1 0;transition:flex-grow .6s var(--ease)}.row .bar{display:block;height:9px;flex:none}.stage>.bar{display:none}
+.set{display:flex;flex:1}.row.open{flex-grow:2.7}
+.d{transition-duration:.6s}.d img{transition-duration:.6s}.d::before{height:14px}
+.d.on,.white .d.on{flex-grow:13}.d.on img{left:71%}
+.txt{left:14px;bottom:16px;width:50%}.nm{font-size:clamp(36px,10vw,64px);margin-bottom:10px}.txt .go{min-height:44px;padding:0 14px;font-size:16px}
+.white .rail,.more .rail{height:auto;min-height:0}.white .row,.more .row{flex:none;height:200px;transition:height .6s var(--ease)}.white .row.open,.more .row.open{height:420px}
+.kinds .g,.how ol,.shop{grid-template-columns:minmax(0,1fr)}.kinds figure{height:480px}.kinds img{left:62%}
+.one{height:calc(100svh - 76px);min-height:440px}
+/* No live shadows on phones: they cost a lot of memory */
+.d img,.me img{filter:none}.one .d{flex-basis:26px}.one .d:hover{flex-basis:26px}.me img{height:calc(100% - 236px);bottom:auto;top:0;left:50%;-webkit-mask:linear-gradient(#000 88%,#0000);mask:linear-gradient(#000 88%,#0000)}
+.me div{left:18px;right:18px;bottom:14px;width:auto}.me h1{font-size:clamp(54px,15vw,110px)}.me p{font-size:17px;margin:8px 0 12px}.me .go{padding:0 16px;margin-bottom:0}
+}
+/* A phone held sideways: one low rail */
+@media(max-height:500px) and (min-width:601px){header{min-height:52px;padding-block:4px}.rail,.one{height:calc(100svh - 68px);min-height:270px}.d.on{flex-grow:12}.d.on img{left:74%}.nm{font-size:40px}.d img,.me img{filter:none}.me h1{font-size:54px}.me p{font-size:17px;margin:8px 0 12px}.kinds figure{height:420px}.white .rail,.more .rail{height:300px;min-height:0}}
+@media(prefers-reduced-motion:reduce){*,::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
