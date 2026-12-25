@@ -70,31 +70,36 @@
 
   if(still||!walk){if(walk)root.classList.remove('js');addEventListener('scroll',bars,{passive:true});bars()}
   else (function(){
-    var hall=$('.hall'),slot=$('.slot'),view=$('.view'),far=$('.far'),near=$('.near'),h1=$('h1',walk),say=$('.say'),lines=$$('.line-say');
+    var hall=$('.hall'),slot=$('.slot'),view=$('.view'),far=$('.far'),mid=$('.mid'),near=$('.near'),h1=$('h1',walk),say=$('.say'),lines=$$('.line-say');
     var aisle=$('.aisle'),cloth=$('.cloth'),roll=$('.roll'),Z;
     function size(){var t=[h1.style.transform];var w=hall.clientWidth,h=hall.clientHeight,H=hall.getBoundingClientRect(),r=slot.getBoundingClientRect();Z={w:w,h:h,l:r.left-H.left,t:r.top-H.top,sw:r.width,sh:r.height};draw()}
     function ease(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x)}
     function mix(a,b,t){return a+(b-a)*t}
     /* place a 9:16 photo so that its point (px,py) sits at (x,y) */
-    function place(img,width,px,py,x,y){img.style.transform='translate3d('+(x-width*px)+'px,'+(y-width*16/9*py)+'px,0) scale('+width/img.width+')'}
+    function place(img,width,px,py,x,y){img.style.transform='translate3d('+(x-width*px)+'px,'+(y-width*16/9*py)+'px,0) scale('+width/img.offsetWidth+')'}
+    /* fill the screen with a photo, with its point (px,py) in the middle */
+    function layer(img,show,zoom,px,py){
+      var w=Math.max(Z.w,Z.h*9/16)*zoom,h=w*16/9;img.style.opacity=show;
+      place(img,w,px,py,Math.max(Math.min(Z.w*.5,w*px),Z.w-w*(1-px)),Math.max(Math.min(Z.h*.5,h*py),Z.h-h*(1-py)));
+    }
     function draw(){
       var y=scrollY,p=Math.max(0,Math.min(1,(y-walk.offsetTop)/(walk.offsetHeight-Z.h)));
       if(y<walk.offsetTop+walk.offsetHeight){
-        var o=ease(p/.42),z=Math.pow(Math.min(p/.72,1),1.25);
+        var o=ease(p/.3),z=ease(p/.44);
         var L=mix(Z.l,0,o),T=mix(Z.t,0,o),R=mix(Z.w-Z.l-Z.sw,0,o),B=mix(Z.h-Z.t-Z.sh,0,o),rad=mix(Z.sw/2,0,o);
         view.style.clipPath='inset('+T+'px '+R+'px '+B+'px '+L+'px round '+rad+'px '+rad+'px 0 0)';
-        var cover=Math.max(Z.sw,Z.sh*9/16),full=Math.max(Z.w*1.04,Z.h*9/16),w=mix(cover,full,o)*(1+z*z*1.5),fx=.595,fy=.425;
-        var cx=mix(Z.l+Z.sw/2+cover*(fx-.5),Z.w*.5,ease(p/.6)),cy=mix(Z.t+Z.sh/2+cover*16/9*(fy-.5),Z.h*.42,ease(p/.6));
+        var cover=Math.max(Z.sw,Z.sh*9/16),full=Math.max(Z.w*1.04,Z.h*9/16),w=mix(cover,full,o)*(1+z*.22),fx=.595,fy=.425;
+        var cx=mix(Z.l+Z.sw/2+cover*(fx-.5),Z.w*.5,ease(p/.4)),cy=mix(Z.t+Z.sh/2+cover*16/9*(fy-.5),Z.h*.42,ease(p/.4));
         /* never show an empty edge */
         cx=Math.max(Math.min(cx,L+w*fx),Z.w-R-w*(1-fx));cy=Math.max(Math.min(cy,T+w*16/9*fy),Z.h-B-w*16/9*(1-fy));
         place(far,w,fx,fy,cx,cy);
-        var n=ease((p-.55)/.15),nw=Math.max(Z.w,Z.h*9/16)*(1+.1*ease((p-.55)/.45)),ny=Z.w>Z.h?.42:.5;
-        near.style.opacity=n;
-        place(near,nw,.56,ny,Math.max(Math.min(Z.w*.56,nw*.56),Z.w-nw*.44),Math.max(Math.min(Z.h*.5,nw*16/9*ny),Z.h-nw*16/9*(1-ny)));
+        /* each photo stays near its own size, so it is never blown up: the walk is three photos, not one big zoom */
+        layer(mid,ease((p-.3)/.1),1+.1*ease((p-.3)/.4),.45,.5);
+        var wide=Z.w>Z.h;layer(near,ease((p-.62)/.1),1+.08*ease((p-.62)/.38),wide?.42:.56,wide?.425:.5);
         var k=1-ease(p/.16);h1.style.opacity=say.style.opacity=k;say.style.visibility=k<.05?'hidden':'visible';slot.style.opacity=p>.02?0:1;
         var push=ease(p/.3)*Z.w*.12;if(Z.w>820){h1.style.transform='translateX('+-push+'px)';say.style.transform='translateX('+push+'px)'}else h1.style.transform=say.style.transform='none';
         lines.forEach(function(e){var a=+e.dataset.from,b=+e.dataset.to,v=ease((p-a)/.07)*(1-ease((p-b)/.05));e.style.opacity=v;e.style.transform='translateY('+(1-v)*24+'px)'});
-        view.style.setProperty('--dim',ease((p-.26)/.1));
+        view.style.setProperty('--dim',ease((p-.3)/.08));
       }
       var b=aisle.getBoundingClientRect(),d=Math.max(0,Math.min(b.height,Z.h*.78-b.top));
       cloth.style.clipPath='inset(0 0 '+(b.height-d)+'px 0)';
