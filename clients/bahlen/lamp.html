@@ -1,0 +1,18 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><link rel="icon" href="img/logo.png"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bahlen lamp</title>
+<meta name="description" content="Handmade wanza and kacha lamps from Ethiopia. Pull the cord and see the light.">
+<meta property="og:title" content="Bahlen: handmade lamps"><meta property="og:description" content="Handmade wanza and kacha lamps from Ethiopia."><meta property="og:image" content="https://bahlen.zeaman.dev/img/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Karla:wght@400;600&family=Noto+Serif+Ethiopic:wght@400;600&display=swap">
+<link rel="stylesheet" href="base.css"><link rel="stylesheet" href="site.css"></head><body class="lamp">
+<canvas id="gl" class="turn" role="img" tabindex="0"></canvas>
+<nav aria-label="Main"><a id="back">All lamps</a><a href="#order">Order</a></nav>
+<button id="cord" aria-pressed="true" aria-label="Pull the cord to switch the lamp on or off"><i></i><b></b><span>Pull me</span></button>
+<main>
+<section class="beat" id="top"><div class="wrap"><div class="in"><h1 id="name"></h1><p id="line"></p><p class="price" id="price"></p><a class="btn" href="#order">Order this lamp</a><p>Drag the lamp to turn it.</p></div></div></section>
+<section class="beat right mid" id="close"><div class="wrap"><div class="in"><h2 id="ch"></h2><p id="cp"></p></div></div></section>
+<section class="beat right mid" id="size"><div class="wrap"><div class="in"><h2 id="tall"></h2><p>The drawing shows a normal door, 2.1 metres high, so you can picture the lamp in your room.</p></div></div></section>
+<section class="shelf"><div class="wrap head"><h2>In real rooms</h2><div class="arrows"><button class="btn quiet" data-row="photos" data-d="-1" aria-label="Previous photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12.5 3 5.5 10l7 7"/></svg></button><button class="btn quiet" data-row="photos" data-d="1" aria-label="Next photo"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7.5 3l7 7-7 7"/></svg></button></div></div><ul class="row" id="photos" tabindex="0" aria-label="Photos"></ul></section>
+<section class="beat mid" id="order"><div class="wrap"><div class="in"><h2 id="oh"></h2><a class="tel" href="tel:+251980098482">0980 098 482</a><dl class="facts" id="facts"></dl><a class="btn" href="https://t.me/bahlencreative">Message us on Telegram</a></div></div></section>
+<section class="shelf"><div class="wrap head"><h2>More lamps</h2><div class="arrows"><button class="btn quiet" data-row="more" data-d="-1" aria-label="Previous lamp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12.5 3 5.5 10l7 7"/></svg></button><button class="btn quiet" data-row="more" data-d="1" aria-label="Next lamp"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M7.5 3l7 7-7 7"/></svg></button></div></div><ul class="row" id="more" tabindex="0" aria-label="More lamps"></ul></section>
+</main>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<script type="module" src="lamp.js"></script></body></html>
