@@ -14,6 +14,7 @@ Every website we made, each in its own folder.
 | Sew'neer Leather | `clients/sewneer` | https://sewneer.zeaman.dev | sewneer |
 | Addis Made | `clients/addis-made` | https://addismade.zeaman.dev | addis-made |
 | Fancy Sofa | `clients/fancy-sofa` | https://fancysofa.zeaman.dev | fancy-sofa |
+| Keyborn Studio | `clients/keyborn` | https://keyborn.zeaman.dev | keyborn |
 
 All of them are plain HTML, CSS and JavaScript. To see one on your computer, run `python3 -m http.server` in its folder and open http://localhost:8000. For Bahlen, open http://localhost:8000/home.html. For Addis Made and Gold Addis Decor, run it in the `public` folder.
 
@@ -30,6 +31,7 @@ All of them are plain HTML, CSS and JavaScript. To see one on your computer, run
 - **Kebir, Posh, Bahlen:** edit the files in the folder. The product lists are in `site.js`, `words.js` and `products.js`.
 - **Addis Made:** edit `build.mjs`, then run `node build.mjs https://addismade.zeaman.dev`.
 - **Gold Addis Decor:** edit `words.mjs`, then run `LIVE=1 node build.mjs`.
+- **Keyborn Studio:** edit `src/words.mjs`, then run `node build.mjs https://keyborn.zeaman.dev`. The site is in `public`.
 - **Fancy Sofa:** edit `shop.js`, then run `node make.mjs`.
 - **Akotet, Dallol, Sew'neer:** the pages are written by scripts in `build-files/<name>`, where the products and prices are.
   - Akotet: copy `clients/akotet-shoes` to `build-files/akotet-shoes/public`, run `npm install sharp`, then `node build.mjs https://akotet.zeaman.dev`.
