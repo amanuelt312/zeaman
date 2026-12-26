@@ -1,0 +1,2 @@
+// makes ../site/og.jpg, the picture shown when the link is shared (needs the site on localhost:8101)
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1200,height:630}});await p.goto('http://localhost:8101/index.html');await p.addStyleTag({content:'.top,.disc .btn{display:none!important}'});await p.waitForTimeout(1200);await p.screenshot({path:'../site/og.jpg',type:'jpeg',quality:84});await b.close()})()
