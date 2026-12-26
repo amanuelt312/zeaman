@@ -14,6 +14,7 @@ Every website we made, each in its own folder.
 | Sew'neer Leather | `clients/sewneer` | https://sewneer.zeaman.dev | sewneer |
 | Addis Made | `clients/addis-made` | https://addismade.zeaman.dev | addis-made |
 | Fancy Sofa | `clients/fancy-sofa` | https://fancysofa.zeaman.dev | fancy-sofa |
+| Addis Bouquet | `clients/addis-bouquet` | https://addisbouquet.zeaman.dev | Cloudflare Pages |
 
 All of them are plain HTML, CSS and JavaScript. To see one on your computer, run `python3 -m http.server` in its folder and open http://localhost:8000. For Bahlen, open http://localhost:8000/home.html. For Addis Made and Gold Addis Decor, run it in the `public` folder.
 
@@ -31,6 +32,7 @@ All of them are plain HTML, CSS and JavaScript. To see one on your computer, run
 - **Addis Made:** edit `build.mjs`, then run `node build.mjs https://addismade.zeaman.dev`.
 - **Gold Addis Decor:** edit `words.mjs`, then run `LIVE=1 node build.mjs`.
 - **Fancy Sofa:** edit `shop.js`, then run `node make.mjs`.
+- **Addis Bouquet:** edit the files in `build-files/addis-bouquet` (flowers and texts are in `flowers.mjs`), then run `node make.mjs ../../clients/addis-bouquet https://addisbouquet.zeaman.dev` there.
 - **Akotet, Dallol, Sew'neer:** the pages are written by scripts in `build-files/<name>`, where the products and prices are.
   - Akotet: copy `clients/akotet-shoes` to `build-files/akotet-shoes/public`, run `npm install sharp`, then `node build.mjs https://akotet.zeaman.dev`.
   - Dallol: in `build-files/dallol`, make `src` (everything in `clients/dallol` except the `.html` files and `og`) and copy `og` beside it, then run `node build.mjs https://dallol.zeaman.dev`. The site is written to `public`.
