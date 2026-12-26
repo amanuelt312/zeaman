@@ -14,6 +14,7 @@ Every website we made, each in its own folder.
 | Sew'neer Leather | `clients/sewneer` | https://sewneer.zeaman.dev | sewneer |
 | Addis Made | `clients/addis-made` | https://addismade.zeaman.dev | addis-made |
 | Fancy Sofa | `clients/fancy-sofa` | https://fancysofa.zeaman.dev | fancy-sofa |
+| Hema Plants | `clients/hema-plants` | https://hemaplants.zeaman.dev | none, Cloudflare Pages |
 
 All of them are plain HTML, CSS and JavaScript. To see one on your computer, run `python3 -m http.server` in its folder and open http://localhost:8000. For Bahlen, open http://localhost:8000/home.html. For Addis Made and Gold Addis Decor, run it in the `public` folder.
 
@@ -35,5 +36,6 @@ All of them are plain HTML, CSS and JavaScript. To see one on your computer, run
   - Akotet: copy `clients/akotet-shoes` to `build-files/akotet-shoes/public`, run `npm install sharp`, then `node build.mjs https://akotet.zeaman.dev`.
   - Dallol: in `build-files/dallol`, make `src` (everything in `clients/dallol` except the `.html` files and `og`) and copy `og` beside it, then run `node build.mjs https://dallol.zeaman.dev`. The site is written to `public`.
   - Sew'neer: in `build-files/sewneer`, run `node build.mjs ../../clients/sewneer https://sewneer.zeaman.dev`.
+- **Hema Plants:** plants and texts are in `build-files/hema-plants` (`plants.mjs` and `build.mjs`). There, run `node build.mjs ../../clients/hema-plants https://hemaplants.zeaman.dev`, then `node og.cjs ../../clients/hema-plants` for the link pictures (needs Playwright).
 
 After changing a CSS or JavaScript file, raise the `?v=` number where the page links to it (or `V` in the build script), so visitors get the new file.
