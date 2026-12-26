@@ -1,0 +1,6 @@
+const {chromium}=require('playwright'),S=process.argv[2],O=process.argv[3];(async()=>{const b=await chromium.launch();const P=['index','curtains','sheer-curtains','zebra-blinds','slat-blinds','visit'];
+await Promise.all([['L',1366,768],['P',390,664],['S',375,548],['T',820,1100]].map(async([n,w,h])=>{const p=await b.newPage({viewport:{width:w,height:h}});p.on('pageerror',e=>console.log('ERR',n,e.message));p.on('requestfailed',r=>console.log('FAIL',r.url()));
+for(const d of P){await p.goto(`file://${S}/${d}.html`);await p.waitForTimeout(d=='index'?500:2900);await p.screenshot({path:`${O}/${n}-${d}.png`});
+const o=await p.evaluate(()=>[document.documentElement.scrollWidth-innerWidth,[...document.querySelectorAll('a[href$=".html"]')].length]);if(o[0]>0)console.log('OVER',n,d,o);
+if(n!='S'){await p.evaluate(async()=>{for(const i of document.images)i.loading='eager';await Promise.all([...document.images].map(i=>i.decode().catch(()=>console.log('bad',i.src))))});await p.screenshot({path:`${O}/${n}-${d}-full.png`,fullPage:true})}}
+if(n=='P'){await p.goto(`file://${S}/index.html`);await p.click('.menu');await p.screenshot({path:`${O}/menu.png`});await p.click('nav a:nth-child(3)');console.log(p.url());await p.click('.txt .btn');await p.fill('#at','Bole');console.log(decodeURIComponent(await p.getAttribute('#go','href')))}}));await b.close()})()
